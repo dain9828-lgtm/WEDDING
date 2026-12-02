@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>html,body,*{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}</style>
 <meta name="description" content="2027년 3월 20일 토요일 낮 12시, 호텔인터내셔널 1층 벨블랑쉬홀">
 <meta property="og:type" content="website">
 <meta property="og:title" content="민병규 ♥ 백다인 결혼합니다">
@@ -943,6 +944,11 @@ const gio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.
     sl.forEach(el=>{if(!el.classList.contains('on')&&!lq.includes(el)){lio.unobserve(el);lq.push(el)}});
     if(lq.length&&!lt)flushLn();}}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 function startLn(){greetEls.forEach(el=>gio.observe(el));sl.forEach(el=>lio.observe(el))}
+</script>
+<script>
+/* 확대 방지: 핀치 확대 막기 (더블탭은 CSS touch-action으로) */
+['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script>
 </body>
 </html>
