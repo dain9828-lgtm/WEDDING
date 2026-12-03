@@ -255,7 +255,7 @@
   .line-btn{margin-top:26px;background:transparent;border:1px solid #d9cfcb;color:#3a3230;padding:10px 26px;font-family:'Nanum Myeongjo',serif;font-size:13px;cursor:pointer;border-radius:999px}
   .line-btn:hover{background:#f6efee}
   .line-btn.wide{width:100%;border-radius:0;margin-top:12px}
-  .link-btn{background:none;border:none;border-bottom:1px solid #8f8885;color:#2b2523;font-family:'Nanum Myeongjo',serif;font-size:13px;padding:2px 0;cursor:pointer}
+  .link-btn{background:none;border:none;border-bottom:1px solid #8f8885;color:#2b2523;font-family:'Nanum Myeongjo',serif;font-size:13px;padding:2px 0;cursor:pointer;display:block;margin-left:auto;margin-right:auto}
   .masonry2{columns:2;column-gap:8px;margin-top:24px}
   .masonry2 .ph{break-inside:avoid;margin-bottom:8px;width:100%;cursor:pointer;background:#ecebe8;padding:7px;border-radius:0;color:transparent;position:relative}
   .masonry2 .ph::after{content:attr(data-n);position:absolute;inset:7px;background:linear-gradient(150deg,#d9d4cf,#bfb8b1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px}
@@ -542,7 +542,8 @@
 
     <!-- SHARE -->
     <section class="fade" style="padding-bottom:30px">
-      <button class="link-btn" onclick="copyText(location.href,'링크가 복사되었습니다')">청첩장 링크 복사하기</button>
+      <button class="link-btn kakao-btn" type="button" onclick="shareKakao()">카카오톡으로 공유하기</button>
+      <button class="link-btn" style="margin-top:14px" onclick="copyText('https://weddingday-black.vercel.app/','링크가 복사되었습니다')">청첩장 링크 복사하기</button>
       <div class="w-script" style="font-size:30px;margin-top:40px">Thank you</div>
       <div class="tiny" style="margin-top:6px">Byeongkyu &amp; Dain · 2027.03.20</div>
     </section>
@@ -949,6 +950,19 @@ function startLn(){greetEls.forEach(el=>gio.observe(el));sl.forEach(el=>lio.obse
 /* 확대 방지: 핀치 확대 막기 (더블탭은 CSS touch-action으로) */
 ['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js"></script>
+<script>
+/* 카카오톡 공유 (정사각형 카드) */
+const SITE='https://weddingday-black.vercel.app/';
+try{if(window.Kakao&&!Kakao.isInitialized())Kakao.init('22caeb122e3c04ee9728bde80232691d')}catch(e){}
+function shareKakao(){
+  if(!window.Kakao||!Kakao.isInitialized()){copyText(SITE,'링크가 복사되었습니다. 카톡에 붙여넣어 주세요');return}
+  Kakao.Share.sendDefault({objectType:'feed',
+    content:{title:'민병규 ♥ 백다인 결혼합니다',description:'2027.03.20 SAT PM 12:00\n호텔인터내셔널 1층 벨블랑쉬홀',
+      imageUrl:SITE+'img/og_main.jpg',imageWidth:800,imageHeight:800,link:{mobileWebUrl:SITE,webUrl:SITE}},
+    buttons:[{title:'청첩장 보기',link:{mobileWebUrl:SITE,webUrl:SITE}}]});
+}
 </script>
 </body>
 </html>
