@@ -401,7 +401,7 @@
   .e-card>*{transition:opacity .35s ease}
   .intro.s-open .e-flap{transform:rotateX(180deg);z-index:1}
   .intro.s-rise .e-card{transform:translateY(-52%)}
-  .e-hint{left:0;right:0;top:calc(100% + 22px);z-index:5;text-align:center;font-family:'Pinyon Script',cursive;font-size:clamp(18px,5.6vw,24px);color:#8a8380;line-height:1;letter-spacing:.02em;pointer-events:none;animation:hintIn .9s ease-out .5s backwards,hintPulse 2.6s ease-in-out 1.4s infinite;transition:opacity .3s ease}
+  .e-hint{left:0;right:0;top:calc(100% + 6px);z-index:5;text-align:center;font-family:'Pinyon Script',cursive;font-size:clamp(18px,5.6vw,24px);color:#8a8380;line-height:1;letter-spacing:.02em;pointer-events:none;opacity:.85;animation:hintIn .9s ease-out .5s backwards;transition:opacity .3s ease}
   @keyframes hintIn{from{opacity:0;transform:translateY(4px)}to{opacity:.85;transform:none}}
   @keyframes hintPulse{0%,100%{opacity:.85}50%{opacity:.4}}
   .intro.tapped .e-hint,.intro.s-open .e-hint{opacity:0!important;animation:none}
