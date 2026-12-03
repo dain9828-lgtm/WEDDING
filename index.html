@@ -271,6 +271,9 @@
   .count2 b{font-family:'Cormorant Garamond',serif}
   .map2{position:relative;margin-top:22px;border:1px solid #e3dcd7}
   .map2 svg{display:block;width:100%;height:150px}
+  #kmap{display:none;width:100%;height:230px}
+  .map2.live svg{display:none}.map2.live #kmap{display:block}
+  .kmap-pin{background:#2b2523;color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:400;padding:5px 10px;border-radius:999px;white-space:nowrap;transform:translateY(-46px);letter-spacing:.02em}
   .addr-copy{position:absolute;right:8px;bottom:8px;background:#fff;border:1px solid #e3dcd7;font-size:11.5px;padding:4px 10px;cursor:pointer;font-family:'Nanum Myeongjo',serif}
   .navs2{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e3dcd7;border-top:none}
   .navs2 a{padding:11px 0;font-size:12.5px;color:#3a3230;text-decoration:none;border-right:1px solid #e3dcd7}
@@ -482,14 +485,15 @@
       <div class="label-script big">Directions</div>
       <div class="venue2" style="font-size:13px">인터내셔널호텔<br>1층 벨블랑쉬홀</div>
       <div class="kr-sub">창원시 성산구 중앙대로 69</div>
-      <div class="map2">
-        <svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMid slice">
+      <div class="map2" id="mapBox">
+        <svg id="mapFallback" viewBox="0 0 380 150" preserveAspectRatio="xMidYMid slice">
           <rect width="380" height="150" fill="#f6f3ef"/>
           <g fill="#ebe6df"><rect x="20" y="15" width="60" height="38"/><rect x="95" y="10" width="45" height="50"/><rect x="250" y="12" width="70" height="40"/><rect x="18" y="92" width="70" height="44"/><rect x="250" y="95" width="55" height="40"/><rect x="320" y="90" width="50" height="50"/></g>
           <path d="M0 74 H380" stroke="#fff" stroke-width="14"/><path d="M200 0 V150" stroke="#fff" stroke-width="12"/>
           <rect x="140" y="88" width="48" height="46" fill="#e3d9cf"/>
           <path d="M164 54 c-9 0 -15 6 -15 14 c0 10 15 24 15 24 s15 -14 15 -24 c0 -8 -6 -14 -15 -14z" fill="#2b2523"/><circle cx="164" cy="67" r="5" fill="#fff"/>
         </svg>
+        <div id="kmap" aria-label="예식장 위치 지도"></div>
       </div>
       <div class="navs2">
         <a href="https://map.naver.com/p/search/%EC%B0%BD%EC%9B%90%20%ED%98%B8%ED%85%94%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90" target="_blank" rel="noopener">네이버 지도</a>
@@ -965,6 +969,26 @@ function shareKakao(){
       imageUrl:SITE+'img/og_main.jpg',imageWidth:800,imageHeight:800,link:{mobileWebUrl:SITE,webUrl:SITE}},
     buttons:[{title:'청첩장 보기',link:{mobileWebUrl:SITE,webUrl:SITE}}]});
 }
+</script>
+<script>
+/* 카카오 지도 (실패하면 그림 지도 그대로) */
+(function(){
+  const ADDR='경남 창원시 성산구 중앙대로 69';
+  const sc=document.createElement('script');
+  sc.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey=22caeb122e3c04ee9728bde80232691d&autoload=false&libraries=services';
+  sc.onload=()=>{try{kakao.maps.load(()=>{
+    new kakao.maps.services.Geocoder().addressSearch(ADDR,(r,st)=>{
+      if(st!==kakao.maps.services.Status.OK||!r[0])return;
+      const box=document.getElementById('mapBox');box.classList.add('live');
+      const pos=new kakao.maps.LatLng(r[0].y,r[0].x);
+      const map=new kakao.maps.Map(document.getElementById('kmap'),{center:pos,level:3,draggable:false,scrollwheel:false,disableDoubleClickZoom:true});
+      new kakao.maps.Marker({position:pos,map});
+      new kakao.maps.CustomOverlay({position:pos,map,yAnchor:1,content:'<div class="kmap-pin">인터내셔널호텔</div>'});
+      kakao.maps.event.addListener(map,'click',()=>{location.href='https://map.kakao.com/link/map/'+encodeURIComponent('호텔인터내셔널')+','+r[0].y+','+r[0].x});
+    });
+  })}catch(e){}};
+  document.head.appendChild(sc);
+})();
 </script>
 </body>
 </html>
