@@ -46,6 +46,11 @@
   html{scroll-behavior:smooth}
   body{background:var(--page);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
   body.locked{overflow:hidden}
+  /* 아이폰 사파리(iOS 26)는 아래 주소창 밑으로도 본문이 보여서, 고정된 봉투 아래로 사진이 비침.
+     본문을 화면 크기의 스크롤 상자 안에서만 움직이게 해서 화면 밖(주소창 밑)으로 내용이 나가지 않게 함 */
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-behavior:smooth}
+  body.locked .scroller{overflow:hidden}
   .stage,.pocket{transition:opacity .8s ease}
   body.locked .stage,body.locked .pocket{opacity:0}
   button{font-family:inherit}
@@ -425,6 +430,7 @@
 </div>
 
 <!-- ========== MAIN ========== -->
+<div class="scroller" id="scroller">
 <div class="stage">
   <div class="invited">INVITED</div>
 
@@ -560,6 +566,7 @@
 
   </div>
 </div>
+</div><!-- /scroller -->
 
 <!-- shared drawings -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
