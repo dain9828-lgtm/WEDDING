@@ -79,8 +79,10 @@
   /* pocket fixed at bottom of viewport */
   .pocket{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:var(--col);height:min(140px,32.5vw);z-index:20;pointer-events:none;transform:translateX(-50%) translateZ(0);will-change:transform}
   .pocket svg{display:block;width:100%;height:100%}
-  /* 아이폰 사파리에서 아래 주소창이 움직일 때 봉투 밑으로 사진이 비치지 않게, 봉투 아래를 같은 종이로 더 채움 */
-  .pocket::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:40vh;background:#f6f6f6 url(img/pocket.jpg) center bottom/100% 100%}
+  /* 봉투와 화면 맨 아래 사이 1~2px 틈 없애기 */
+  .pocket{bottom:-2px;height:calc(min(140px,32.5vw) + 2px)}
+  /* 아이폰 사파리 아래 주소창 밑 부분도 봉투 종이로: 화면 맨 아래 바로 밑에 봉투 재질을 깔아둠 */
+  html{background:url(img/pocket_tile.jpg) repeat-x left 0 bottom -105px/234px 105px,url(img/pocket_tile.jpg) repeat-x left 0 bottom -210px/234px 105px,#fafafa}
 
   /* ===== hero ===== */
   .hero{padding-top:30px}
